@@ -1,0 +1,39 @@
+version: '3'
+services:
+  postgres-orchestrator:
+    image: postgres:15
+    container_name: postgres-container-orchestrator
+    environment:
+      POSTGRES_DB: orchestrator
+      POSTGRES_USER: celonis
+      POSTGRES_PASSWORD: ofcoursenot1234
+    volumes:
+      - ./postgres_orchestrator_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # We know it's a bit overkill to dedicate a new Postgres container, but we wanted to keep things simple
+  postgres-worker:
+    image: postgres:15
+    container_name: postgres-container-worker
+    environment:
+      POSTGRES_DB: worker
+      POSTGRES_USER: celonis
+      POSTGRES_PASSWORD: ofcoursenot1234
+    volumes:
+      - ./postgres_worker_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  rabbitmq:
+    image: arm64v8/rabbitmq:3-management
+    container_name: rabbitmq-container
+    environment:
+      RABBITMQ_DEFAULT_USER: celonis
+      RABBITMQ_DEFAULT_PASS: ofcoursenot1234
+    volumes:
+      - ./rabbitmq_data:/var/lib/rabbitmq
+      - ./rabbitmq_logs:/var/log/rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
