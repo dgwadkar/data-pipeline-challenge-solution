@@ -150,3 +150,10 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
+postgres_orchestrator_data
+postgres_worker_data
+rabbitmq_data
+rabbitmq_logs
+IMPLEMENTATION_GUIDE.md
+SOLUTION_DESIGN.md
+.idea
